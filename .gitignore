@@ -1,0 +1,9 @@
+credentials/
+*.json
+__pycache__/
+.venv/
+.env
+.DS_Store
+.idea/
+*.iml
+._*
