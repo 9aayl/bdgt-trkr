@@ -1,3 +1,4 @@
+import sys
 from menu import expense_menu, debt_menu, budget_menu
 
 def main_menu():
@@ -17,16 +18,22 @@ def main():
         choice = input("-> ").lower()
 
         if choice == "1":
-            expense_menu()
+            result = expense_menu()
+            if result == "exit":
+                return sys.exit("Exiting...")
 
         elif choice == "2":
-            debt_menu()
+            result = debt_menu()
+            if result == "exit":
+                return sys.exit("Exiting...")
 
         elif choice == "3":
-            budget_menu()
+            result = budget_menu()
+            if result == "exit":
+                return sys.exit("Exiting...")
 
         elif choice == "x":
-            return
+            return sys.exit("Exiting...")
 
         else:
             print("Invalid Choice! Choose 1-3 or x")

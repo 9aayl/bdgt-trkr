@@ -11,7 +11,7 @@ def sum_menu():
         print("\t2. Year")
         print("\t3. Custom")
         print("\t4. All")
-        print("(m to Main Menu | x to Exit)")
+        print("(p to Previous Menu | m to Main Menu | x to Exit)")
 
         a_choice = input("->").lower()
 
@@ -34,7 +34,7 @@ def sum_menu():
                     print("\nInvalid month.")
                     continue
 
-                print(f"\n{month_spec.upper()} EXPENSES:\n")
+                print(f"\n{month_spec.upper()} EXPENSES:")
                 print(spending_by_month(df_expenses, month_spec))
 
             if month == "n":
@@ -50,14 +50,17 @@ def sum_menu():
 
             print(f"\nTOTAL FROM {range1} TO {range2}: $", custom_spending(df_expenses, range1, range2))
 
-        elif a_choice == "4":
+        elif a_choice == "4": #all
             print("\nTOTAL SPENT SINCE JUNE 2023: $", total_spent(df_expenses), "\n")
 
-        elif a_choice == "m":
+        elif a_choice == "p":
             break
 
+        elif a_choice == "m":
+            return "main"
+
         elif a_choice == "x":
-            return
+            return "exit"
 
         else:
             print("\nInvalid choice!\nChoose 1-4 or m | x.")
@@ -75,7 +78,11 @@ def expense_menu():
         choice = input("->").lower()
 
         if choice == "1": #total
-            sum_menu()
+            result = sum_menu()
+            if result == "main":
+                break
+            if result == "exit":
+                return "exit"
 
         elif choice == "2": #category
             print("\nTOTAL SPENDING BY CATEGORY:\n", spending_by_category(df_expenses))
@@ -88,8 +95,14 @@ def expense_menu():
             print("6-MONTH AVERAGE: $", average_monthly_spending(df_expenses, months=6))
             print("NEXT MONTH FORECAST: $", forecast_next_month(df_expenses))
 
+        elif choice == "p":
+            break
+
+        elif choice == "m":
+            return "main"
+
         elif choice == "x":
-            return
+            return "exit"
 
         else:
-            print("\nInvalid choice!\nChoose a-d or m | x.")
+            print("\nInvalid choice!\nChoose a-d or p | m | x.")
