@@ -57,10 +57,50 @@ def monthly_spending(df):
         line.append(f"{formatted}: ${amount: .2f}")
     return "\n".join(line)
 
+def spending_by_month(df, month):
+    df = clean_amt(df)
+    df["date"] = pd.to_datetime(df["date"], errors="coerce")
+
+    month = month.strip().lower()
+    filtered = df[df["date"].dt.month_name().str.lower() == month]
+    monthly = filtered.groupby(df["date"].dt.year)["amount"].sum().sort_index()
+
+    if monthly.empty:
+        return f"No spending found for {month.title()}."
+
+    lines = []
+    for year, amount in monthly.items():
+        lines.append(f"{month.title()} {year}: ${amount: .2f}")
+    return "\n".join(lines)
+
 def average_monthly_spending(df, months=6):
     monthly = numeric_monthly(df)
     recent = monthly.tail(months)
     return round(recent.mean(), 2)
+
+#analysis: year
+def yearly_spending(df):
+    df = clean_amt(df)
+    df["date"] = pd.to_datetime(df["date"], errors="coerce")
+
+    yearly = df.groupby(df["date"].dt.year)["amount"].sum().sort_index()
+
+    line = []
+    for year, amount in yearly.items():
+        line.append(f"{year}: ${amount: .2f}")
+    return "\n".join(line)
+
+#analysis: custom
+def custom_spending(df, start, end):
+    df = clean_amt(df)
+    df["date"] = pd.to_datetime(df["date"], errors="coerce")
+
+    start = pd.to_datetime(start, errors="coerce")
+    end = pd.to_datetime(end, errors="coerce")
+
+    filtered = df[(df["date"] >= start) & (df["date"] <= end)]
+
+    return round(filtered["amount"].sum(), 2)
 
 #analysis: forecast
 def forecast_next_month(df):

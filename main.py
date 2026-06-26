@@ -1,26 +1,35 @@
-from sheet_service import get_sheet_data
-from config import SHEET_NAME, EXPENSES_WKSH
-from insights import monthly_spending, average_monthly_spending,forecast_next_month, total_spent, spending_by_category, largest_expense
+from menu import expense_menu, debt_menu, budget_menu
+
+def main_menu():
+    print("-------------------------------\n\tBUDGET TRACKER\n-------------------------------")
+    print("MAIN MENU:")
+    print("\t1. Expenses")
+    print("\t2. Debt")
+    print("\t3. Budget")
+    print("\t(x to Exit)")
 
 
 def main():
     print("Budget Tracker Starting...\n")
 
-    df_expenses = get_sheet_data(sheet_name=SHEET_NAME, worksheet_name=EXPENSES_WKSH)
+    while True:
+        main_menu()
+        choice = input("-> ").lower()
 
-    print("EXPENSES SHEET:\n", df_expenses.head())
+        if choice == "1":
+            expense_menu()
 
-    print("\nMONTHLY TOTAL EXPENSES:\n", monthly_spending(df_expenses))
+        elif choice == "2":
+            debt_menu()
 
-    print("\n3-MONTH AVERAGE: $", average_monthly_spending(df_expenses, months=3))
-    print("6-MONTH AVERAGE: $", average_monthly_spending(df_expenses, months=6))
-    print("NEXT MONTH FORECAST: $", forecast_next_month(df_expenses))
+        elif choice == "3":
+            budget_menu()
 
-    print("\nTOTAL SPENT SINCE JUNE 2023: $", total_spent(df_expenses))
+        elif choice == "x":
+            return
 
-    print("\nSPENDING BY CATEGORY:\n", spending_by_category(df_expenses))
-
-    print("\nLARGEST EXPENSE:\n", largest_expense(df_expenses))
+        else:
+            print("Invalid Choice! Choose 1-3 or x")
 
 if __name__ == "__main__":
     main()
